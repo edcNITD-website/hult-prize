@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", "Poppins", sans-serif;
 }
 
 /* opacity */
@@ -18,98 +18,127 @@
 
 /* navbar */
 .navbar {
-  z-index: 20;
+  z-index: 1000;
   display: flex;
-  background-color: #f8f9fa;
-  height: 60px;
+  background-color: #000000;
+  height: 70px;
   position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: nowrap;
-  padding: 0.5rem;
+  padding: 0 3rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .leftNavBar {
-  width: 50%;
+  display: flex;
+  align-items: center;
 }
 .leftNavBar img {
-  width: 126.33px;
+  width: 140px;
+  height: auto;
 }
 
 .rightNavBar {
-  width: 50%;
   display: flex;
   text-align: end;
   justify-content: flex-end;
   align-items: center;
-  height: 20px;
+  gap: 0.5rem;
 }
-.rightNavBar a {
+.rightNavBar .nav-link {
   text-decoration: none;
-  padding: 10px;
-  color: #000000a4;
-  font-weight: bold;
+  padding: 10px 16px;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s ease;
 }
-.rightNavBar a:hover {
-  color: rgb(230, 0, 127);
+.rightNavBar .nav-link:hover {
+  color: #ec008c;
+}
+.rightNavBar .nav-btn {
+  text-decoration: none;
+  padding: 10px 24px;
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.rightNavBar .nav-btn:hover {
+  background-color: #ec008c;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 .leftBorder {
-  border-left: 5px solid rgb(230, 0, 127);
+  border-left: 5px solid #ec008c;
 }
 .bottomBorder {
-  border-bottom: 2px solid rgb(230, 0, 127);
+  border-bottom: 2px solid #ec008c;
 }
 .rightNavBar .activelink {
-  color: black;
+  color: #ec008c;
 }
 .rightNavBar .activelink:hover {
-  color: black;
+  color: #ec008c;
 }
 /* burger */
 .burger {
   width: 0px;
   visibility: hidden;
   z-index: 100;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 20px;
 }
 .burger:hover {
   cursor: pointer;
 }
 
 .burger .line {
-  background-color: rgb(50, 50, 50);
-  margin: 3px;
-  padding: 1.5px;
+  background-color: #ffffff;
+  width: 100%;
+  height: 3px;
   border-radius: 2px;
-  z-index: 100;
+  transition: all 0.3s ease;
 }
 
 .navbar-resp {
-  z-index: 15;
-  /* background-color: #686868; */
-  background-color: #f8f9fa;
-  height: 267px;
+  z-index: 999;
+  background-color: #000000;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  height: 350px;
   overflow: hidden;
   transition: height 0.7s ease-in-out;
 }
 .navbar-resp div {
-  margin-top: 50px;
+  margin-top: 70px;
 }
 .navbar-resp a {
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  color: #000000a4;
-  font-weight: bold;
-  padding: 10px;
+  color: #ffffff;
+  font-weight: 500;
+  padding: 12px;
   margin-left: 4px;
 }
 .activelink-resp {
-  color: black;
-  border-left: 3px solid rgb(230, 0, 127);
+  color: #ec008c;
+  border-left: 3px solid #ec008c;
 }
 .navbar-resp a:hover {
-  color: rgb(230, 0, 127);
+  color: #ec008c;
 }
 .visible {
   /* visibility: hidden; */
@@ -121,24 +150,67 @@
 @media only screen and (max-width: 970px) {
   .navbar {
     width: 100vw;
-    /* height: 60px; */
-    /* position: fixed; */
+    padding: 0 1.5rem;
   }
+
+  .leftNavBar img {
+    width: 110px;
+  }
+
   .navbar-resp {
-    position: fixed;
-    width: 100%;
-    /* margin-top: 60px; */
-    /* height: 169px; */
+    top: 70px;
   }
   .rightNavBar a {
-    visibility: hidden;
+    visibility: hidden !important;
+    display: none;
   }
   .burger {
-    width: 30px;
-    visibility: visible;
+    width: 30px !important;
+    height: 20px;
+    visibility: visible !important;
+    display: flex !important;
   }
-  /* .activelink-resp {
-    color: black;
-    border-left: 3px solid rgb(230, 0, 127);
-  } */
+}
+
+@media only screen and (max-width: 600px) {
+  .navbar {
+    padding: 0 1rem;
+    height: 65px;
+  }
+
+  .leftNavBar img {
+    width: 95px;
+  }
+
+  .burger {
+    width: 28px;
+  }
+
+  .navbar-resp {
+    top: 65px;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .navbar {
+    padding: 0 0.75rem;
+  }
+
+  .leftNavBar img {
+    width: 85px;
+  }
+
+  .burger {
+    width: 26px;
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  .navbar {
+    padding: 0 0.5rem;
+  }
+
+  .leftNavBar img {
+    width: 75px;
+  }
 }

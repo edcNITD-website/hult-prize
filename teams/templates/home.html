@@ -1,555 +1,2008 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block title %}Hult Prize{% endblock title %}
-{% block css %}
+{% extends 'base.html' %} {% load static %} {% block title %}Hult Prize NIT
+Durgapur{% endblock title %} {% block css %}
 <style>
+  /* Preloader */
   #preloader {
-    background: white no-repeat center center;
+    background: white;
+    display: flex;
     align-items: center;
     justify-content: center;
-    display: flex;
-    background-size: 10%;
-    z-index: 100;
-    height: 100vh;
-    width: 100vw;
     position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+  }
 
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hero Section with Gradient Banner */
+  .hero-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-top: 70px;
+    background: #000000;
+  }
+
+  .gradient-banner {
+    background: linear-gradient(90deg, #2a1dd8 0%, #ce038c 100%);
+    padding: 14px 0;
+    text-align: center;
+    position: relative;
+    width: 100%;
+  }
+
+  .gradient-banner a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gradient-banner a:hover {
+    text-decoration: underline;
+  }
+
+  .hero-section {
+    background: #000000;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 2rem 80px;
+    position: relative;
+  }
+
+  .hero-bg-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    display: none;
+  }
+
+  .shape {
+    position: absolute;
+    opacity: 0.6;
+  }
+
+  .shape-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(
+      circle,
+      rgba(236, 0, 140, 0.3) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    top: 10%;
+    left: 5%;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  .shape-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+      circle,
+      rgba(42, 29, 216, 0.3) 0%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    bottom: -150px;
+    right: -150px;
+    animation: float 15s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(50px, 50px) scale(1.1);
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-logo {
+    width: 500px;
+    height: auto;
+    margin-bottom: 30px;
+    animation: fadeIn 1.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .hero-title {
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+  }
+
+  .hero-subtitle {
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 48px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 18px 48px;
+    background-color: var(--white);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 36px rgba(255, 255, 255, 0.3);
+    color: var(--black);
+  }
+
+  /* Stats Section */
+  .stats-section {
+    background-color: var(--pink);
+    padding: 100px 2rem;
+    position: relative;
+  }
+
+  .stats-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .stats-header h2 {
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+
+  .stats-header p {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* .stats-section::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: var(--pink);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  } */
+
+  .stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  .stat-card {
+    background-color: var(--white);
+    padding: 48px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-number {
+    font-size: 56px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    font-size: 16px;
+    color: var(--gray-text);
+    font-weight: 600;
+  }
+
+  /* Content Sections */
+  .content-section {
+    padding: 120px 2rem;
+    position: relative;
+  }
+
+  .content-section.white-bg {
+    background-color: var(--white);
+  }
+
+  .content-section.gray-bg {
+    background-color: var(--gray-bg);
+  }
+
+  .content-section.purple-bg {
+    background-color: var(--purple);
+    color: var(--white);
+  }
+
+  .content-section.green-bg {
+    background-color: var(--green);
+    color: var(--white);
+  }
+  .content-section.skyblue-bg {
+    background-color: var(--skyblue);
+    color: var(--white);
+  }
+  .content-section.pink-bg {
+    background-color: var(--pink);
+    color: var(--white);
+  }
+  .content-section.darkgreen-bg {
+    background-color: var(--darkgreen);
+    color: var(--white);
+  }
+  .whatishult-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .whatishult-text h2 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  .whatishult-text p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--gray-text);
+    margin-bottom: 20px;
+  }
+
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .section-container.reverse {
+    direction: rtl;
+  }
+
+  .section-container.reverse > * {
+    direction: ltr;
+  }
+
+  .section-text h2 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  .purple-bg .section-text h2,
+  .green-bg .section-text h2 {
+    color: var(--white);
+  }
+  .darkgreen-bg .section-text h2 {
+    color: var(--white);
+  }
+  .pink-bg .section-text h2 {
+    color: var(--white);
+  }
+
+  .section-text p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .purple-bg .section-text p,
+  .green-bg .section-text p {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .section-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+
+  .section-text ul li {
+    padding: 16px 0;
+    font-size: 18px;
+    line-height: 1.6;
+    position: relative;
+    padding-left: 36px;
+  }
+
+  .section-text ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--pink);
+    font-weight: 800;
+    font-size: 22px;
+  }
+
+  .purple-bg .section-text ul li::before,
+  .green-bg .section-text ul li::before {
+    color: var(--white);
+  }
+
+  .section-image {
+    text-align: center;
+  }
+
+  .section-image img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .section-image img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Why Participate Section */
+  .why-participate-section {
+    padding: 120px 2rem;
+    background: #ebf2f8;
+    position: relative;
+  }
+
+  .why-participate-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .why-participate-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .why-participate-header h2 {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 20px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .why-participate-header p {
+    font-size: 20px;
+    color: var(--gray-text);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-bottom: 60px;
+  }
+
+  .benefit-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  .benefit-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 0;
+    background: linear-gradient(180deg, var(--pink) 0%, var(--purple) 100%);
+    border-radius: 20px 0 0 20px;
+    transition: height 0.4s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(236, 0, 140, 0.15);
+  }
+
+  .benefit-card:hover::before {
+    height: 100%;
+  }
+
+  .benefit-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(236, 0, 140, 0.25);
+  }
+
+  .benefit-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 12px;
+  }
+
+  .benefit-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--gray-text);
+    margin: 0;
+  }
+
+  .why-participate-image {
+    text-align: center;
+    margin-top: 60px;
+  }
+
+  .why-participate-image img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .why-participate-image img:hover {
+    transform: scale(1.02);
+  }
+
+  /* Theme Section */
+  .theme-section {
+    padding: 120px 2rem;
+    background: linear-gradient(135deg, var(--purple) 0%, #1c195e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theme-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(
+        circle at 20% 30%,
+        rgba(236, 0, 140, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 70%,
+        rgba(42, 29, 216, 0.15) 0%,
+        transparent 50%
+      );
+    pointer-events: none;
+  }
+
+  .theme-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .theme-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(236, 0, 140, 0.3);
+  }
+
+  .theme-content h2 {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 32px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .theme-highlight {
+    background: linear-gradient(135deg, var(--pink) 0%, #ff3db5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .theme-statement-box {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+    position: relative;
+  }
+
+  .theme-statement-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 30px;
+    font-size: 120px;
+    font-weight: 900;
+    color: var(--pink);
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .theme-statement-box p {
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--black);
+    margin: 0;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+
+  .theme-statement-box strong {
+    color: var(--pink);
+    font-weight: 800;
+  }
+
+  .theme-description p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+  }
+
+  .theme-image {
+    text-align: center;
+  }
+
+  .theme-image img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+  }
+
+  .theme-image img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Flow Timeline */
+  .flow-timeline {
+    padding: 120px 2rem;
+    background: linear-gradient(135deg, #1a0f4d 0%, #1d1563 50%, #2d1a6b 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flow-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(
+        circle at 20% 30%,
+        rgba(236, 0, 140, 0.1) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 70%,
+        rgba(42, 29, 216, 0.1) 0%,
+        transparent 50%
+      );
+    pointer-events: none;
+  }
+
+  .flow-timeline h2 {
+    text-align: center;
+    font-size: 56px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -1px;
+  }
+
+  .flow-timeline-subtitle {
+    text-align: center;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .timeline-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .timeline-item {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .timeline-item:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .timeline-item:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .timeline-item:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .timeline-item:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-radius: 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+  }
+
+  .timeline-item:hover {
+    transform: translateY(-8px);
+    border-color: transparent;
+    box-shadow: 0 20px 60px rgba(236, 0, 140, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .timeline-item:hover::before {
+    opacity: 1;
+  }
+
+  .timeline-number {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--pink) 0%, #ff1a9e 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(236, 0, 140, 0.4);
+    position: relative;
+  }
+
+  .timeline-number::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    animation: pulse 2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  .timeline-content h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(
+      135deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.8) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .timeline-content p {
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.7;
+  }
+
+  .timeline-icon {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 80px;
+    height: 80px;
+    opacity: 0.95;
+    filter: drop-shadow(0 8px 24px rgba(236, 0, 140, 0.4));
+    transition: all 0.4s ease;
+  }
+
+  .timeline-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .timeline-item:hover .timeline-icon {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 12px 32px rgba(236, 0, 140, 0.6));
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: #000000;
+    padding: 140px 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 30% 50%,
+        rgba(236, 0, 140, 0.15) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 70% 50%,
+        rgba(42, 29, 216, 0.15) 0%,
+        transparent 50%
+      );
+    animation: gradientShift 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes gradientShift {
+    0% {
+      transform: translateX(0) translateY(0);
+    }
+    100% {
+      transform: translateX(30px) translateY(30px);
+    }
+  }
+
+  .cta-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .cta-badge {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 16px rgba(236, 0, 140, 0.3);
+  }
+
+  .cta-content h2 {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 28px;
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  .cta-highlight {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cta-content p {
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 56px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 52px;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .cta-btn:hover::before {
+    left: 100%;
+  }
+
+  .cta-btn.primary {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    color: var(--white);
+    box-shadow: 0 8px 32px rgba(236, 0, 140, 0.4);
+  }
+
+  .cta-btn.primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 16px 48px rgba(236, 0, 140, 0.5);
+    color: var(--white);
+  }
+
+  .cta-btn.secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .cta-btn.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--white);
+    transform: translateY(-4px);
+    color: var(--white);
+  }
+
+  .cta-btn-icon {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .cta-btn:hover .cta-btn-icon {
+    transform: translateX(4px);
+  }
+
+  .cta-stats {
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .cta-stat-item {
+    text-align: center;
+  }
+
+  .cta-stat-number {
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .cta-stat-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .stats-container {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .timeline-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .theme-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .whatishult-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .stats-header h2 {
+      font-size: 42px;
+    }
+  }
+
+  @media (max-width: 968px) {
+    .hero-wrapper {
+      margin-top: 65px;
+    }
+
+    .hero-title {
+      font-size: 48px;
+    }
+
+    .hero-subtitle {
+      font-size: 22px;
+    }
+
+    .hero-logo {
+      width: 400px;
+    }
+
+    .hero-section {
+      padding: 60px 1.5rem 60px;
+      min-height: 80vh;
+    }
+
+    .gradient-banner {
+      padding: 12px 0;
+    }
+
+    .section-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .section-container.reverse {
+      direction: ltr;
+    }
+
+    .section-text h2,
+    .flow-timeline h2,
+    .cta-content h2,
+    .why-participate-header h2,
+    .theme-content h2 {
+      font-size: 40px;
+    }
+
+    .stats-header h2 {
+      font-size: 36px;
+    }
+
+    .content-section {
+      padding: 80px 1.5rem;
+    }
+
+    .stat-card {
+      padding: 40px 24px;
+    }
+
+    .benefit-card {
+      padding: 32px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-wrapper {
+      margin-top: 65px;
+    }
+
+    .gradient-banner {
+      padding: 10px 0;
+    }
+
+    .gradient-banner a {
+      font-size: 13px;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      padding: 30px 1rem 40px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+    }
+
+    .hero-logo {
+      width: 280px;
+    }
+
+    .hero-cta {
+      padding: 14px 36px;
+      font-size: 16px;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      padding: 16px 32px;
+      font-size: 16px;
+    }
+
+    .section-text h2,
+    .flow-timeline h2,
+    .why-participate-header h2,
+    .theme-content h2 {
+      font-size: 28px;
+    }
+
+    .cta-content h2 {
+      font-size: 32px;
+    }
+
+    .stats-header h2 {
+      font-size: 28px;
+    }
+
+    .stats-header p {
+      font-size: 16px;
+    }
+
+    .stats-container {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      padding: 32px 20px;
+    }
+
+    .stat-number {
+      font-size: 40px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+    }
+
+    .timeline-number {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+    }
+
+    .benefit-card {
+      padding: 28px;
+    }
+
+    .benefit-icon {
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+    }
+
+    .theme-statement-box {
+      padding: 28px;
+    }
+
+    .theme-highlight {
+      font-size: 20px;
+    }
+
+    .content-section {
+      padding: 60px 1rem;
+    }
+
+    .whatishult-text h2 {
+      font-size: 32px;
+    }
+
+    .whatishult-text p {
+      font-size: 16px;
+    }
+
+    .whatishult-image img {
+      height: 300px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gradient-banner {
+      padding: 8px 0;
+    }
+
+    .gradient-banner a {
+      font-size: 11px;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      padding: 20px 1rem 40px;
+    }
+
+    .hero-logo {
+      width: 240px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero-logo {
+      width: 200px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+    }
+
+    .hero-section {
+      padding: 20px 0.75rem 30px;
+      min-height: 100vh;
+    }
   }
 </style>
-<!-- icons -->
-<!-- <link
-rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-/> -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-  integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
-  crossorigin="anonymous" referrerpolicy="no-referrer" />
-<!-- swiper css -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
-<link rel="stylesheet" href="{% static 'css/home.css' %}" />
-{% endblock css %}
-
-{% block body %}
+{% endblock css %} {% block body %}
+<!-- Messages -->
 {% for message in messages %}
-<div class="alert alert-{{ message.tags }}" role="alert">
-  <strong>Message : </strong> &nbsp;{{ message }}
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-x"
-      viewBox="0 0 16 16">
-      <path
-        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
-    </svg>
+<div
+  class="alert alert-{{ message.tags }}"
+  role="alert"
+  style="
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1000;
+    background-color: var(--pink);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+  "
+>
+  <strong>Message: </strong> &nbsp;{{ message }}
+  <button
+    type="button"
+    class="btn-close"
+    onclick="this.parentElement.style.display='none'"
+    style="
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      margin-left: 10px;
+    "
+  >
+    ×
   </button>
 </div>
 {% endfor %}
 
-<!-- preloader -->
+<!-- Preloader -->
 <div id="preloader">
-  <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
-
-  <dotlottie-player src="https://lottie.host/8ae3c606-6f7b-4e53-ab1a-4b7a7b1beed6/eVbvolOi7R.json"
-    background="transparent" speed="1" style="width: 250px; height: 250px;" loop autoplay></dotlottie-player>
+  <script
+    src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
+    type="module"
+  ></script>
+  <dotlottie-player
+    src="https://lottie.host/8ae3c606-6f7b-4e53-ab1a-4b7a7b1beed6/eVbvolOi7R.json"
+    background="transparent"
+    speed="1"
+    style="width: 250px; height: 250px"
+    loop
+    autoplay
+  ></dotlottie-player>
 </div>
 
-<div class="extraMargin"></div>
+<div class="hero-wrapper">
+  <!-- Gradient Banner -->
+  <div class="gradient-banner">
+    <a href="/faqs">Meet Stick 'Em, our 2025 Hult Prize winners</a>
+  </div>
 
-<!-- content -->
-<section>
-  <div class="container container-first container-odd">
-    <div class="textContent fade-in">
-      <h1 class="heading">What is the Hult Prize?</h1>
-      <p class="content">
-        The Hult Prize Foundation transforms how young people envision their own possibillities
-        as leaders of change in the world around them. With a US$ 1,000,000 global statup prize
-        as its anchor activity, the Hult Prize has brought Impact-focused programs, events and
-        trainings to over a million students globally, creating a pathway for youth everywhere to
-        take action to build a better world.
-      </p>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
     </div>
-    <div class="imageContent fade-in">
-      <img src="{% static 'assets/pic1.png' %}" />
-    </div>
-  </div>
-  <div class="container container-even">
-    <div class="imageContent fade-in">
-      <img src="{% static 'assets/teamwork.webp' %}" />
-    </div>
-    <div class="textContent fade-in">
-      <h1 class="heading">
-        Why you should participate?
-      </h1>
-      <p class="content">
-        <strong>1. </strong>Certificates for all participants signed by former US President Bill Clinton and Ahmad
-        Ashkar, CEO of Hult Foundation.
-        <br>
-        <strong>2. </strong>Mentorship and incubation opportunities from a renowned paned of investors and industry
-        experts.
-        <br>
-        <strong>3. </strong>A chance to represent our college in the prestigious Hult Regional Finals held in one of six
-        coutries around the globel.
-        <br>
-        <strong>4. </strong>Finally, a chance to enjoy an unparalleled learning experience, while solving some of the
-        greatest challenges that plague humanity.
-      </p>
-    </div>
-  </div>
-  <div class="container container-odd">
 
-    <div class="textContent fade-in">
-      <h1 class="heading">
-        This Year's Theme
-      </h1>
-      <p class="content">
-        The Hult Prize organization has officially announced this year's problem statement: <br>"An idea with a global
-        impact and alignment with at least one Sustainable Development Goal."
-        <br>
-        This year, you can pitch any idea you have for a social enterprise, as long as it is world-changing and aligned
-        with at least one of the United Nations Sustainable Development Goals (SDGs).
-        <br>
-        The clock is ticking, so pull your socks up and start working on your B-plan.
-        <br>
+    <div class="hero-content">
+      <img
+        src="{% static 'assets/hultprizelogonewcropped.png' %}"
+        alt="Hult Prize Logo"
+        class="hero-logo"
+      />
+      <h1 class="hero-title">One million to change the world</h1>
+      <p class="hero-subtitle">
+        Join the world's largest student startup competition
       </p>
-      <!-- <a href=https://a.storyblok.com/f/133195/x/9b00d13b31/hult-prize-2024-challenge-unlimited.pdf target="_blank">
-         Download the Challenge Pdf <i class="fa fa-file-pdf-o"></i> </a> -->
+      <a href="/signup" class="hero-cta">Register to Compete</a>
     </div>
-    <div class="imageContent fade-in">
-      <img src="{% static 'assets/challenge.webp' %}" />
-    </div>
+  </section>
+</div>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="stats-header">
+    <h2>The World's Largest Student Movement</h2>
+    <p>
+      Join hundreds of thousands of changemakers transforming ideas into impact
+      across the globe
+    </p>
   </div>
-  <div class="container container-last container-even">
-    <div class="imageContent fade-in">
-      <img src="{% static 'assets/0x0.webp' %}" alt="" />
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-number">130+</div>
+      <div class="stat-label">Participating Countries</div>
     </div>
-    <div class="textContent fade-in">
-      <h1 class="heading">How to Register?</h1>
-      <p class="content">
-        To participate you must have at least 3 and maximum of 4 members in your team. <br><br>
-        If you have decided all the members of your team, then the team leader can register (sign up) and then fill the
-        details of all the other members. Other members will receive the request and can accept, following which they
-        can be added to the team. In case they reject, team leader still has the option to add other members to his/her
-        team.<br><br>
-        If you cannot find other team members but wish to participate, then you can register and choose to join other
-        teams by sending them a request. Once your request is accepted, you will be added to that team. Please note that
-        you can only send a request once in 24 hours.
-      </p>
+    <div class="stat-card">
+      <div class="stat-number">50K+</div>
+      <div class="stat-label">Entrepreneurs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">200K+</div>
+      <div class="stat-label">Annual Participants</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">$1M</div>
+      <div class="stat-label">Annual Prize Funding</div>
     </div>
   </div>
 </section>
 
-<!-- timeline -->
+<!-- What is Hult Prize -->
+<section class="content-section white-bg">
+  <div class="whatishult-container">
+    <div class="whatishult-text">
+      <h2>What is the Hult Prize?</h2>
+      <p>
+        The Hult Prize Foundation transforms how young people envision their own
+        possibilities as leaders of change in the world around them.
+      </p>
+      <p>
+        With a US$ 1,000,000 global startup prize as its anchor activity, the
+        Hult Prize has brought impact-focused programs, events and trainings to
+        over a million students globally, creating a pathway for youth
+        everywhere to take action to build a better world.
+      </p>
+    </div>
+    <div class="section-image">
+      <img src="{% static 'assets/pic1.png' %}" alt="Hult Prize" />
+    </div>
+  </div>
+</section>
 
-<main>
-  <h2 class="title">Timeline</h2>
+<!-- Why Participate -->
+<section class="why-participate-section">
+  <div class="why-participate-container">
+    <div class="why-participate-header">
+      <h2>Why you should participate?</h2>
+      <p>
+        Join thousands of changemakers and unlock exclusive opportunities that
+        will shape your entrepreneurial journey
+      </p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <!-- <div class="benefit-icon">🏆</div> -->
+        <h3>Prestigious Recognition</h3>
+        <p>
+          Certificates for all participants signed by former US President Bill
+          Clinton and Ahmad Ashkar, CEO of Hult Foundation
+        </p>
+      </div>
+      <div class="benefit-card">
+        <!-- <div class="benefit-icon">🎓</div> -->
+        <h3>Expert Mentorship</h3>
+        <p>
+          Mentorship and incubation opportunities from a renowned panel of
+          investors and industry experts
+        </p>
+      </div>
+      <div class="benefit-card">
+        <!-- <div class="benefit-icon">🌍</div> -->
+        <h3>Global Platform</h3>
+        <p>
+          A chance to represent our college in the prestigious Hult Regional
+          Finals held in one of six countries around the globe
+        </p>
+      </div>
+      <div class="benefit-card">
+        <!-- <div class="benefit-icon">💡</div> -->
+        <h3>Real Impact</h3>
+        <p>
+          An unparalleled learning experience, while solving some of the
+          greatest challenges that plague humanity
+        </p>
+      </div>
+    </div>
+    <div class="why-participate-image">
+      <!-- <img src="{% static 'assets/teamwork.webp' %}" alt="Teamwork" /> -->
+    </div>
+  </div>
+</section>
 
-  <!-- 1 -->
-  <div class="timeline">
-    <h3 class="heading-timeline">PRE HULT 1-3 NOVEMBER 2024</h3>
-    <p class="content-timeline">
-      There will be a Pre-Hult event to introduce you to the Hult Prize 2025.
+<!-- This Year's Theme -->
+<section class="theme-section">
+  <div class="theme-container">
+    <div class="theme-content">
+      <!-- <div class="theme-badge">🎯 2025 Challenge</div> -->
+      <h2>This Year's <span class="theme-highlight">Theme</span></h2>
+      <div class="theme-statement-box">
+        <p>
+          <strong
+            >An idea with a global impact and alignment with at least one
+            Sustainable Development Goal.</strong
+          >
+        </p>
+      </div>
+      <div class="theme-description">
+        <p>
+          This year, you can pitch any idea you have for a social enterprise, as
+          long as it is world-changing and aligned with at least one of the
+          United Nations Sustainable Development Goals (SDGs).
+        </p>
+        <p>
+          The clock is ticking, so pull your socks up and start working on your
+          B-plan.
+        </p>
+      </div>
+    </div>
+    <div class="theme-image">
+      <img src="{% static 'assets/unlimitedTheme.png' %}" alt="Challenge" />
+    </div>
+  </div>
+</section>
+
+<!-- Flow of Competition -->
+<section class="flow-timeline">
+  <h2>Flow of the Competition</h2>
+  <p class="flow-timeline-subtitle">
+    Your journey from campus to the global stage - four steps to change the
+    world
+  </p>
+  <div class="timeline-container">
+    <div class="timeline-grid">
+      <div class="timeline-item">
+        <div class="timeline-number">1</div>
+        <div class="timeline-content">
+          <h3>College Qualifiers</h3>
+          <p>
+            Register your team and compete in the on-campus round at NIT
+            Durgapur. Winners advance to regional competition.
+          </p>
+        </div>
+        <div class="timeline-icon">
+          <svg
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient
+                id="iconGrad1"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 1"
+                />
+                <stop
+                  offset="50%"
+                  style="stop-color: #a817b5; stop-opacity: 1"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #2a1dd8; stop-opacity: 1"
+                />
+              </linearGradient>
+              <radialGradient id="iconRadial1">
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 0.3"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #ec008c; stop-opacity: 0"
+                />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="url(#iconRadial1)" />
+            <circle
+              cx="50"
+              cy="50"
+              r="38"
+              stroke="url(#iconGrad1)"
+              stroke-width="2"
+              fill="none"
+              opacity="0.4"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="28"
+              stroke="url(#iconGrad1)"
+              stroke-width="3"
+              fill="none"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="18"
+              stroke="url(#iconGrad1)"
+              stroke-width="2.5"
+              fill="none"
+            />
+            <circle cx="50" cy="50" r="8" fill="url(#iconGrad1)">
+              <animate
+                attributeName="r"
+                values="8;10;8"
+                dur="2s"
+                repeatCount="indefinite"
+              />
+            </circle>
+            <path
+              d="M50 10 L50 25 M50 75 L50 90 M10 50 L25 50 M75 50 L90 50"
+              stroke="url(#iconGrad1)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-number">2</div>
+        <div class="timeline-content">
+          <h3>Regional Finals</h3>
+          <p>
+            Compete against teams from universities across your region for a
+            chance to represent at the global level.
+          </p>
+        </div>
+        <div class="timeline-icon">
+          <svg
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient
+                id="iconGrad2"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 1"
+                />
+                <stop
+                  offset="50%"
+                  style="stop-color: #a817b5; stop-opacity: 1"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #2a1dd8; stop-opacity: 1"
+                />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              stroke="url(#iconGrad2)"
+              stroke-width="3"
+              fill="none"
+            />
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="40"
+              ry="20"
+              stroke="url(#iconGrad2)"
+              stroke-width="2"
+              fill="none"
+            />
+            <ellipse
+              cx="50"
+              cy="50"
+              rx="20"
+              ry="40"
+              stroke="url(#iconGrad2)"
+              stroke-width="2"
+              fill="none"
+            />
+            <path d="M10 50 L90 50" stroke="url(#iconGrad2)" stroke-width="2" />
+            <circle cx="50" cy="15" r="3" fill="url(#iconGrad2)" />
+            <circle cx="50" cy="85" r="3" fill="url(#iconGrad2)" />
+            <circle cx="20" cy="35" r="2.5" fill="url(#iconGrad2)" />
+            <circle cx="80" cy="35" r="2.5" fill="url(#iconGrad2)" />
+            <circle cx="20" cy="65" r="2.5" fill="url(#iconGrad2)" />
+            <circle cx="80" cy="65" r="2.5" fill="url(#iconGrad2)" />
+            <path
+              d="M50 15 L20 35 M50 15 L80 35 M20 35 L20 65 M80 35 L80 65 M20 65 L50 85 M80 65 L50 85"
+              stroke="url(#iconGrad2)"
+              stroke-width="1.5"
+              opacity="0.5"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-number">3</div>
+        <div class="timeline-content">
+          <h3>Global Accelerator</h3>
+          <p>
+            Receive intensive mentorship and training from industry experts to
+            refine your startup idea.
+          </p>
+        </div>
+        <div class="timeline-icon">
+          <svg
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient
+                id="iconGrad3"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 1"
+                />
+                <stop
+                  offset="50%"
+                  style="stop-color: #a817b5; stop-opacity: 1"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #2a1dd8; stop-opacity: 1"
+                />
+              </linearGradient>
+              <linearGradient id="flame3" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 0.8"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #2a1dd8; stop-opacity: 0.3"
+                />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 10 L65 60 L50 55 L35 60 Z"
+              fill="url(#iconGrad3)"
+              stroke="url(#iconGrad3)"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="50"
+              cy="32"
+              rx="8"
+              ry="10"
+              fill="rgba(255,255,255,0.3)"
+            />
+            <path
+              d="M50 55 L50 75"
+              stroke="url(#iconGrad3)"
+              stroke-width="4"
+              stroke-linecap="round"
+            >
+              <animate
+                attributeName="d"
+                values="M50 55 L50 75;M50 55 L50 80;M50 55 L50 75"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+            </path>
+            <path
+              d="M38 58 L30 75"
+              stroke="url(#flame3)"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity="0.7"
+            >
+              <animate
+                attributeName="d"
+                values="M38 58 L30 75;M38 58 L28 78;M38 58 L30 75"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+            </path>
+            <path
+              d="M62 58 L70 75"
+              stroke="url(#flame3)"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity="0.7"
+            >
+              <animate
+                attributeName="d"
+                values="M62 58 L70 75;M62 58 L72 78;M62 58 L70 75"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+            </path>
+            <circle cx="30" cy="80" r="4" fill="url(#flame3)" opacity="0.6">
+              <animate
+                attributeName="r"
+                values="4;6;4"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="opacity"
+                values="0.6;0.3;0.6"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+            </circle>
+            <circle cx="50" cy="80" r="5" fill="url(#iconGrad3)" opacity="0.7">
+              <animate
+                attributeName="r"
+                values="5;7;5"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="opacity"
+                values="0.7;0.4;0.7"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+            </circle>
+            <circle cx="70" cy="80" r="4" fill="url(#flame3)" opacity="0.6">
+              <animate
+                attributeName="r"
+                values="4;6;4"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+              <animate
+                attributeName="opacity"
+                values="0.6;0.3;0.6"
+                dur="1.5s"
+                repeatCount="indefinite"
+              />
+            </circle>
+          </svg>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-number">4</div>
+        <div class="timeline-content">
+          <h3>Global Finals</h3>
+          <p>
+            Pitch your idea on the world stage for a chance to win the $1
+            million prize and change the world.
+          </p>
+        </div>
+        <div class="timeline-icon">
+          <svg
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient
+                id="iconGrad4"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 1"
+                />
+                <stop
+                  offset="50%"
+                  style="stop-color: #a817b5; stop-opacity: 1"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #2a1dd8; stop-opacity: 1"
+                />
+              </linearGradient>
+              <radialGradient id="glow4">
+                <stop
+                  offset="0%"
+                  style="stop-color: #ec008c; stop-opacity: 0.4"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #ec008c; stop-opacity: 0"
+                />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="url(#glow4)" />
+            <path
+              d="M50 15 L55 35 L75 35 L60 48 L65 68 L50 55 L35 68 L40 48 L25 35 L45 35 Z"
+              fill="url(#iconGrad4)"
+              stroke="url(#iconGrad4)"
+              stroke-width="2"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="0 50 50;5 50 50;0 50 50;-5 50 50;0 50 50"
+                dur="4s"
+                repeatCount="indefinite"
+              />
+            </path>
+            <circle cx="50" cy="41" r="6" fill="rgba(255,255,255,0.4)" />
+            <rect
+              x="45"
+              y="68"
+              width="10"
+              height="15"
+              rx="2"
+              fill="url(#iconGrad4)"
+            />
+            <rect
+              x="35"
+              y="83"
+              width="30"
+              height="6"
+              rx="3"
+              fill="url(#iconGrad4)"
+            />
+            <path
+              d="M43 70 L45 68 M57 70 L55 68"
+              stroke="rgba(255,255,255,0.3)"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-content">
+    <!-- <div class="cta-badge">🚀 Start Your Journey</div> -->
+    <h2>Ready to make <span class="cta-highlight">an impact?</span></h2>
+    <p>
+      Join hundreds of students from NIT Durgapur in the world's largest social
+      entrepreneurship competition and transform your ideas into reality
     </p>
-
+    <div class="cta-buttons">
+      <a href="/signup" class="cta-btn primary">
+        Register Now
+        <!-- <span class="cta-btn-icon">→</span> -->
+      </a>
+      <a href="/faqs" class="cta-btn secondary">
+        Learn More
+        <!-- <span class="cta-btn-icon">📖</span> -->
+      </a>
+    </div>
+    <div class="cta-stats">
+      <div class="cta-stat-item">
+        <div class="cta-stat-number">200K+</div>
+        <div class="cta-stat-label">Annual Participants</div>
+      </div>
+      <div class="cta-stat-item">
+        <div class="cta-stat-number">130+</div>
+        <div class="cta-stat-label">Countries</div>
+      </div>
+      <div class="cta-stat-item">
+        <div class="cta-stat-number">$1M</div>
+        <div class="cta-stat-label">Prize Money</div>
+      </div>
+    </div>
   </div>
-  <!-- 2 -->
-  <div class="timeline">
-    <h3 class="heading-timeline">REGISTRATIONS CLOSE - 19 DECEMBER 2024</h3>
-    <p class="content-timeline">
-      Registrations opened for the application of Hult Prize
-      <br>
-      <a href="/signup" class="timelineLink"> Click here to Register <i class="fa-solid fa-pen-to-square"></i> </a>
+</section>
 
-
-  </div>
-  <!-- 3 -->
-  <div class="timeline">
-    <h3 class="heading-timeline">ON CAMPUS ORIENTATION - 6 December 2024 </h3>
-    <p class="content-timeline">
-      There will be an oncampus orientation on 6th December.
-      <br>
-    </p>
-  </div>
-  <!-- 4 -->
-  <div class="timeline">
-    <h3 class="heading-timeline">SPEAKER SESSION - 10th, 11th DECEMBER 2024</h3>
-    <p class="content-timeline">
-      There will be a speaker session with 3 mentors on 10th, 11th December.
-      <br>
-    </p>
-  </div>
-  <!-- 5 -->
-  <div class="timeline">
-    <h3 class="heading-timeline">MENTOR SESSION - 14th, 15th, 16th DECEMBER 2024</h3>
-    <p class="content-timeline">
-      There will be a mentor session with 3 mentors on 14th, 15th, 16th December.
-      <br>
-    </p>
-  </div>
-  <!-- 6 -->
-  <div class="timeline">
-    <h3 class="heading-timeline">ON CAMPUS ROUND 2025 - 20th, 21st, 22nd DECEMBER 2024 </h3>
-    <p class="content-timeline">
-      The much awaited On Campus Round will be held on 20th, 21st, 22nd December.
-      <br>
-    </p>
-  </div>
-
-</main>
-
-<!-- Swiper -->
-<div class="swiper mySwiper fade-in" id="swiper">
-  <div class="swiper-wrapper">
-
-    <!-- slide 10 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-
-        <a href="https://www.instagram.com/p/C1d9MXaNzun/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/terranova.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>Winners</h3>
-          <h2>2024</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team "TerraNova" as the winning team of
-          HULT Prize '24 , OnCampus Round, NIT Durgapur. The team comprised of 1st-year
-          students, namely Md. Saad Rahman, Aniruddh Shahal, Ayush Gupta and Md. Huzaifah Alam.
-          Their idea revolves around the health and sustainability, cultivating premium spirulina.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 11 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/C1d8XWXtEqS/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Erneult.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2024</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team " Erneult " as the joint runner up of HULT
-          Prize '24, OnCampus Round, NIT Durgapur. The team comprised of 1st-year students,
-          namely Sutapa Naskar, Ridhi Kumari, and Prity Kumari. Their idea revolves around
-          innovative concept of compacting plastic bottles with wrappers and molding them
-          with natural gypsum.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 12 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/C1d7WCwtld6/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/biopen.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2024</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team " Biopen " as the joint runner up of HULT
-          Prize '24, OnCampus Round, NIT Durgapur. The team comprised of 1st-year students,
-          namely Shagupta Paul, Satyake Sadhukhan, and Rajshekhar Das. Their idea revolves around
-          making our planet better by making pen for its true usage, by using eco-friendly biopens.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 13 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/C1d5onRNYCu/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Achievers.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>Special Mention</h3>
-          <h2>2024</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team " Achievers " as the special mention team of HULT
-          Prize '24, OnCampus Round, NIT Durgapur. The team comprised of 1st-year students,
-          namely Pratik Shaw, Vedanga Bhardwaj, and Triparno Chakraborty. Their idea revolves around
-          building an efficient and stable user interface which would provide users with smooth
-          and efficient bus journeys.
-        </p>
-
-      </div>
-    </div>
-
-
-
-
-    <!-- slide 7 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/Cm80b_CvzKB/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/NeoDynamo.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>Winners</h3>
-          <h2>2023</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team "Neo Dynamo" as the winning team of
-          HULT Prize '23 , OnCampus Round, NIT Durgapur. The team comprised of 1st-year
-          students, namely Arkarup Mitra, Kushagra Lal, Apratim Das and Souryadipta Khan.
-          Their idea involves the use of stable diffusion AI to provide custom fashion
-          designs for a fee.
-        </p>
-
-      </div>
-    </div>
-
-
-    <!-- slide 8 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/Cm8zwCfPNbP/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Dumbledore.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2023</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team " Dumbledore " as the joint runner up of HULT
-          Prize '23, OnCampus Round, NIT Durgapur. The team comprised of 1st-year students,
-          namely Argha Deep Metya, Debojit Low, Asish Ghosh and Kousik Pal. Their idea is
-          to replace the traditional silk with Lotus silk which opts as the best alternative
-          option and is eco friendly as well.
-        </p>
-
-      </div>
-    </div>
-
-
-    <!-- slide 9 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/Cm8y8tzPPrW/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Style_Swap.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2023</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team " Style_Swap " as the joint runner up of HULT Prize
-          '23 , OnCampus Round, NIT Durgapur. The team comprised of 1st-year students, namely
-          Mohd Shoeb, Akash Dutta, Rohan Dutta and Ritik Kumar Bind. Their idea is to escalate
-          fashion by providing the latest trends on a rental basis thereby reducing clothes
-          per head and thus pollution.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 1 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/Ca17rJDPTZV/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Trouvaillieur.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>Winners</h3>
-          <h2>2021</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team "Trouvailleur" as the Winner of HULT Prize '22,
-          OnCampus Round, NIT Durgapur. The team comprised of 1st year students, namely
-          Hiya Aidasani, Aditya Agarwal, Debanjan Bhattacharjee and Kshitiz Chadha.
-          Their idea involves the integration of real and
-          virtual tourism, and thus providing employments for local communities.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 2 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/Ca16tjAPxv0/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/AAKARSH.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2021</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team "Aakarsh" as the Joint Runner Up of HULT Prize '22,
-          OnCampus Round, NIT Durgapur. The team comprised of 1st year students, namely Priyanshu Bartwal,
-          Anshu Agarwal, Liza Gupta and Bedabrata Brahma. Their idea involves the revival of the
-          captivating collection of lost Indian culture and providing the local artisans, a platform to manufacture
-          products and art in old traditional ways along with a ready market.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 3 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/Ca17D6ePz-f/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Homely Bites.png' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2021</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team EDC is proud to announce Team "Homely Bites" as the Joint Runner Up of HULT Prize '22, OnCampus Round,
-          NIT Durgapur.
-          The team comprised of 1st year students, namely Mohd Shoeb, Poorab Kumar, Sanvie Singhal and Manshi Singh.
-          Their idea
-          involves the provision of home-style meals and local delicacies, prepared by small scale shops at minimal
-          price and time.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 4 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/CI0sqR-jmD6/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Vikaar.jpg' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>Winners</h3>
-          <h2>2019</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team 'Vikaar' was adjudged the Winners at the first Hult Prize OnCampus Finals at NIT Durgapur.
-          Comprising of 2nd year students, Abha Jha, Ankit Rai, Ritabrata Ganguly and Sebontika Bose,
-          their idea was based on the use of surplus grain and properly channelling it into useful
-          products and food items.
-          The uniqueness and creativity in their idea really impressed the judges who unanimously
-          declared them the winners.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 5 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/CI0oPdGj1pH/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Sahara.jpg' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2019</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team 'Sahara' was adjudged the 1st Runner-up at the first Hult Prize OnCampus Finals at
-          NIT Durgapur. Comprising of 1st year students, Purvi Binani, Shruti Sharma, Zoya Ahmed and
-          Sudeshna Saha, their idea revolves around setting up 'Healthy Vending' machines to provide
-          nutritious meals using produce from nearby farms to cater to the needs of corporate sectors,
-          colleges and hospitals.
-        </p>
-
-      </div>
-    </div>
-
-    <!-- slide 6 -->
-    <div class="swiper-slide">
-      <div class="swiperImg">
-        <a href="https://www.instagram.com/p/CI0gK19Dji0/" target="_blank">
-          <img class="imgTransition" id="imgTransition" src="{% static 'assets/Morph.jpg' %}" alt="">
-        </a>
-      </div>
-      <div class="swiperContent">
-        <div class="title">
-          <h3>RunnerUps</h3>
-          <h2>2019</h2>
-        </div>
-        <p class="contentTransition" id="contentTransition">
-          Team 'Morph' was adjudged the 2nd Runner-up at the first Hult Prize OnCampus Finals at
-          NIT Durgapur. Comprising of 2nd year students, Devansh Goyal, Raj Gaurav, Aniket Verma and
-          Pushpanjali Bharti, their idea was to directly link farmers with local restaurants, thus
-          eliminating the middlemen in between and creating value and empowerment for both the farmers
-          and the local restaurants.
-        </p>
-
-      </div>
-    </div>
-
-
-
-  </div>
-  <div class="swiper-button-next swiperBtn" id="autoClick"></div>
-  <div class="swiper-button-prev swiperBtn"></div>
-  <div class="swiper-pagination"></div>
-</div>
-
-
-{% endblock body %}
-{% block script %}
-<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-<script src="{%static 'js/swiper.js' %}"></script>
+{% endblock body %} {% block script %}
 <script>
-  const closeBtn = document.querySelector(".btn-close");
-  if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      document.querySelector(".alert").style.display = "none";
-    });
-  }
-</script>
-<script>
-  const faders = document.querySelectorAll('.fade-in');
-  const sliders = document.querySelectorAll('.slide-in');
-  const appearOptions = {
-    threshold: 0.7,
-    rootMargin: "0px 0px 100px 0px"
-  };
-  const appearOnScroll = new IntersectionObserver(function (
-    entries,
-    appearOnScroll) {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        else {
-          entry.target.classList.add('appear');
-          appearOnScroll.unobserve(entry.target);
-        }
-      });
-  }, appearOptions);
-
-  faders.forEach(fader => {
-    appearOnScroll.observe(fader);
+  // Preloader
+  window.addEventListener("load", function () {
+    setTimeout(() => {
+      document.getElementById("preloader").style.display = "none";
+    }, 1500);
   });
-  sliders.forEach(slider => {
-    appearOnScroll.observe(slider);
-  })
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    });
+  });
 </script>
 {% endblock script %}
